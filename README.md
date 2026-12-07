@@ -1,6 +1,6 @@
-# Truway · Página de verificación KYC/KYB (demo en vivo)
+# PACTO · Página de verificación KYC/KYB (demo en vivo)
 
-**Equipo:** Juanda y Santi · **Reto:** KYC/KYB sobre Stellar
+**Solución:** PACTO · **Equipo:** Juanda y Santi · **Reto:** KYC/KYB sobre Stellar (Hackathon)
 
 Página web de **solo lectura** que consulta en vivo el contrato `kyc-registry` en
 **Stellar Testnet** y muestra si una donación está permitida:
@@ -12,6 +12,9 @@ No firma ni envía transacciones, no pide llaves y no muestra datos personales.
 Solo estado, tipo y vigencia viven en la cadena; los documentos se quedan en el anchor.
 
 ## Novedades de esta versión
+
+- **Marca PACTO:** el logo del apretón de manos es ahora el logo principal (cabecera grande, barra superior,
+  favicon e ícono de iOS). Todo va embebido en `index.html`, sin archivos de imagen aparte.
 
 - **Letrero GRANDE «EN VIVO»** con punto parpadeante, y una etiqueta «EN VIVO» fija en la barra superior.
 - **Contador de tiempo en vivo, mucho más grande:** reloj con segundos (hora local y UTC), ledger actual de
