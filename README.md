@@ -11,6 +11,26 @@ Página web de **solo lectura** que consulta en vivo el contrato `kyc-registry` 
 No firma ni envía transacciones, no pide llaves y no muestra datos personales.
 Solo estado, tipo y vigencia viven en la cadena; los documentos se quedan en el anchor.
 
+## Novedades de esta versión
+
+- **Letrero GRANDE «EN VIVO»** con punto parpadeante, y una etiqueta «EN VIVO» fija en la barra superior.
+- **Contador de tiempo en vivo, mucho más grande:** reloj con segundos (hora local y UTC), ledger actual de
+  Stellar, «última lectura hace N s» y cuenta regresiva a la «próxima lectura».
+- **Lectura automática cada 10 segundos:** si el verificador revoca o reaprueba a alguien durante la demo,
+  el banner cambia solo, sin pulsar nada. Si la red no responde, la página lo dice y reintenta.
+- **Sección «Compruébalo tú mismo»** para el jurado y cualquier visitante (sin wallet ni claves):
+  1. Ver el estado en vivo leído del contrato.
+  2. Botón que **verifica las 6 transacciones directamente en la red** (Horizon testnet, con respaldo en el RPC de
+     Soroban): confirma `SUCCESS`, ledger y fecha, y decodifica la transacción para comprobar contrato,
+     función `set_status`, dirección afectada, tipo (Kyc/Kyb) y estado fijado. Además compara el último
+     movimiento de cada parte con el estado actual del contrato.
+  3. Probar **cualquier dirección Stellar** (o generar una nueva, solo pública) como donante o fundación:
+     una dirección nunca verificada sale «Donación bloqueada»; el donante real sale «Donación permitida».
+  4. (Opcional) Enlaces a Stellar Expert y comandos de Stellar CLI con `--send=no` para contrastar.
+
+La página sigue siendo de solo lectura: no firma ni envía transacciones. Solo el verificador autorizado puede
+ejecutar `set_status`.
+
 ## Demo
 
 Sitio desplegado en Vercel: **(pega aquí la URL de Vercel)**
@@ -36,8 +56,12 @@ Abre http://localhost:8080 (necesita internet).
 
 1. Con la página en verde, revoca una verificación con `set_status` (ver `docs/kyc-testnet.md`
    en el repositorio principal).
-2. Pulsa **Actualizar**: el banner pasa a rojo.
-3. Reaprueba y vuelve a pulsar **Actualizar**: regresa a verde.
+2. Espera a la próxima lectura (máx. 10 s) o pulsa **Actualizar**: el banner pasa a rojo.
+3. Reaprueba: la página regresa a verde sola.
+
+Si haces una revocación o aprobación nueva durante la demo y quieres que aparezca en la lista de
+verificación del paso 2, agrega una fila al arreglo `TX` de `index.html`:
+`["Texto del evento","<hash>","donor|foundation","Kyc|Kyb","Approved|Revoked"]` (en orden cronológico).
 
 ## Despliegue
 
